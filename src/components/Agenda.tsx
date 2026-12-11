@@ -1,24 +1,22 @@
 import { useEffect, useRef } from 'react'
 import type { Segment } from '../data/show'
 import { accentColor } from '../theme'
-import { CloseIcon, PrintIcon, ResetIcon } from './Shapes'
+import { CloseIcon, ResetIcon } from './Shapes'
 
 interface AgendaProps {
   open: boolean
   segments: Segment[]
   activeId: string
-  revealed: Set<string>
   onClose: () => void
   onJump: (id: string) => void
-  onReset: () => void
   onResetTimer: () => void
 }
 
 const shortcuts = [
-  ['← →', 'Bölüm değiştir'],
-  ['R', 'Rundown'],
-  ['N', 'Sunucu notları'],
-  ['W', 'Kazananı aç'],
+  ['← →', 'Slayt değiştir'],
+  ['R', 'Akış'],
+  ['N', 'Sunucu paneli'],
+  ['H', 'Kontroller'],
   ['T', 'Kronometre'],
   ['F', 'Tam ekran'],
 ]
@@ -27,10 +25,8 @@ export function Agenda({
   open,
   segments,
   activeId,
-  revealed,
   onClose,
   onJump,
-  onReset,
   onResetTimer,
 }: AgendaProps) {
   const panelRef = useRef<HTMLDivElement>(null)
@@ -39,7 +35,7 @@ export function Agenda({
   useEffect(() => {
     if (!open) return
     const previous = document.activeElement as HTMLElement | null
-    document.body.classList.add('agenda-open')
+    document.body.classList.add('overlay-open')
     closeRef.current?.focus()
 
     const handleKey = (event: KeyboardEvent) => {
@@ -61,7 +57,7 @@ export function Agenda({
 
     document.addEventListener('keydown', handleKey)
     return () => {
-      document.body.classList.remove('agenda-open')
+      document.body.classList.remove('overlay-open')
       document.removeEventListener('keydown', handleKey)
       previous?.focus()
     }
@@ -74,17 +70,13 @@ export function Agenda({
       <div className="agenda-panel" ref={panelRef}>
         <div className="agenda-head">
           <div>
-            <p className="agenda-kicker">Yayın akışı</p>
+            <p className="agenda-kicker">Sunum akışı</p>
             <h2 id="agenda-title">Rundown</h2>
             <p className="agenda-sub">
-              19 bölüm · 86 dakika · 10 kategori + 6 an
+              19 slayt · 86 dakika · 10 kategori + 6 an
             </p>
           </div>
           <div className="agenda-head-actions">
-            <button type="button" className="agenda-action" onClick={() => window.print()}>
-              <PrintIcon />
-              Yazdır
-            </button>
             <button
               type="button"
               className="agenda-action"
@@ -93,18 +85,6 @@ export function Agenda({
             >
               <ResetIcon />
               Süre
-            </button>
-            <button
-              type="button"
-              className="agenda-action agenda-reset"
-              onClick={() => {
-                if (window.confirm('Kazanan açıklamaları sıfırlansın mı?')) {
-                  onReset()
-                }
-              }}
-            >
-              <ResetIcon />
-              Kazananlar
             </button>
             <button
               type="button"
@@ -119,39 +99,26 @@ export function Agenda({
         </div>
 
         <ol className="agenda-list">
-          {segments.map((segment) => {
-            const isCategory = segment.type === 'category'
-            const isRevealed = isCategory && revealed.has(segment.id)
-            return (
-              <li key={segment.id}>
-                <button
-                  type="button"
-                  className={`agenda-row ${activeId === segment.id ? 'is-active' : ''} ${isCategory ? 'is-category' : ''}`}
-                  onClick={() => onJump(segment.id)}
-                >
-                  <span
-                    className="agenda-accent"
-                    style={{ background: accentColor[segment.accent] }}
-                    aria-hidden="true"
-                  />
-                  <span className="agenda-no">{segment.no}</span>
-                  <span className="agenda-time">{segment.start}</span>
-                  <span className="agenda-type">{segment.kicker}</span>
-                  <span className="agenda-title">{segment.title}</span>
-                  <span className="agenda-duration">{segment.duration} dk</span>
-                  <span className="agenda-state">
-                    {isCategory ? (
-                      <span className={`state-dot ${isRevealed ? 'is-on' : ''}`}>
-                        {isRevealed ? 'Kazanan açık' : 'Kazanan gizli'}
-                      </span>
-                    ) : (
-                      <span>{segment.type === 'moment' ? segment.order : ''}</span>
-                    )}
-                  </span>
-                </button>
-              </li>
-            )
-          })}
+          {segments.map((segment) => (
+            <li key={segment.id}>
+              <button
+                type="button"
+                className={`agenda-row ${activeId === segment.id ? 'is-active' : ''}`}
+                onClick={() => onJump(segment.id)}
+              >
+                <span
+                  className="agenda-accent"
+                  style={{ background: accentColor[segment.accent] }}
+                  aria-hidden="true"
+                />
+                <span className="agenda-no">{segment.no}</span>
+                <span className="agenda-time">{segment.start}</span>
+                <span className="agenda-type">{segment.kicker}</span>
+                <span className="agenda-title">{segment.title}</span>
+                <span className="agenda-duration">{segment.duration} dk</span>
+              </button>
+            </li>
+          ))}
         </ol>
 
         <div className="agenda-foot">
@@ -164,8 +131,8 @@ export function Agenda({
             ))}
           </div>
           <p className="agenda-note">
-            Sunucu notları varsayılan olarak kapalı. Yayın sırasında <kbd>N</kbd> ile
-            açın. Kazanan açıklamaları yayın boyunca ekranda kalır; buradan sıfırlanabilir.
+            Slaytlar arasında geçmek için satıra tıkla. Sunucu paneli ve
+            kontroller varsayılan olarak kapalı.
           </p>
         </div>
       </div>

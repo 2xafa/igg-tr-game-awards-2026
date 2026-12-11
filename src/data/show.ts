@@ -81,6 +81,7 @@ export interface MomentSegment {
   accent: Accent
   variant: 'announcement' | 'speech' | 'trailer' | 'social'
   contentNote?: string
+  subtitle?: string
   quote?: {
     text: string
     by: string
@@ -208,7 +209,7 @@ export const segments: Segment[] = [
     start: '00:00',
     duration: 5,
     kicker: 'AÇILIŞ',
-    title: 'Açılış & tanışma',
+    title: 'Hoş geldiniz',
     accent: 'gold',
   },
   {
@@ -218,16 +219,15 @@ export const segments: Segment[] = [
     start: '00:05',
     duration: 4,
     kicker: 'ÖZET',
-    title: 'Geceyi 60 saniyede özetle',
+    title: 'Gecede ne oldu?',
     accent: 'cyan',
     stats,
     summary:
-      'The Game Awards 2026, 10 Aralık gecesi Los Angeles’taki Peacock Theater’da yapıldı. GTA VI damgasını vurdu; Big Walk iki ödülle çıktı; Zelda: Ocarina of Time sanat yönetiminde tek sürprizi yaptı. Biz de 3 saatlik töreni 86 dakikaya sıkıştırıyoruz.',
+      'The Game Awards 2026, 10 Aralık gecesi Los Angeles’taki Peacock Theater’da yapıldı. GTA VI damgasını vurdu; Big Walk iki ödülle çıktı; Zelda: Ocarina of Time sanat yönetiminde tek sürprizi yaptı.',
     bullets: [
-      'GTA VI, 9 adaylıkta 8 ödül aldı: GOTY, Best Game Direction, Best Narrative, Best Action/Adventure, Best Performance, Score & Music, Audio Design ve Players’ Voice.',
-      'Big Walk, Games for Impact ve Best Multiplayer’ı kazandı. Jake Strasser’ın konuşması geceye damga vurdu.',
-      'Zelda: Ocarina of Time, Best Art Direction’ı alarak GTA VI’nın tek kaybı oldu. Nintendo’nun 40. yıl remake’i.',
-      'Açılıştaki GTA VI montajı bir final mission klibi içerdi; X’te spoiler tartışması başladı.',
+      'GTA VI, 9 adaylıkta 8 ödül aldı; Rockstar’ın ilk GOTY’si.',
+      'Big Walk iki ödül kazandı; konuşması geceyi ikiye böldü.',
+      'Zelda: Ocarina of Time, Best Art Direction ile tek sürprizi yaptı.',
     ],
     social: {
       label: 'X’TE GECE',
@@ -336,8 +336,9 @@ export const segments: Segment[] = [
     title: 'BioShock geri döndü — iki kez.',
     accent: 'cyan',
     variant: 'announcement',
+    subtitle: 'Aynı gecede iki duyuru: Memento Mori ve orijinal oyunun remake’i.',
     body: 'Manni L. Perez’in Best Performance zaferinin hemen ardından BioShock: Memento Mori teaser’ı geldi. Ardından orijinal BioShock’ın remake’i duyuruldu. Remake 2028 başında PS5, PC ve Xbox Series X için çıkacak; Memento Mori’nin tarihi yok. Aynı gecede Ken Levine’ın Judas’ı da 2027 penceresiyle göründü.',
-    why: '14 yıl aradan sonra serinin dönüşü; üstelik aynı gecede yeni oyun ve remake. BioShock mirası, iki farklı nesilde yeniden kuruluyor. Rapture’a dönüş, gecenin en net “nostalji + yeni nesil” hamlesi.',
+    why: '13 yıl aradan sonra serinin dönüşü; üstelik aynı gecede yeni oyun ve remake. BioShock mirası, iki farklı nesilde yeniden kuruluyor. Rapture’a dönüş, gecenin en net “nostalji + yeni nesil” hamlesi.',
     prompts: [
       'Remake + yeni oyun aynı gecede: heyecan mı, kafa karışıklığı mı?',
       'BioShock’u BioShock yapan şey neydi?',
@@ -519,6 +520,7 @@ export const segments: Segment[] = [
     title: 'Lady Gaga, The Witcher 4’te.',
     accent: 'gold',
     variant: 'trailer',
+    subtitle: 'Ciri, Geralt ve Lady Gaga; geceye damga vuran fragman.',
     body: 'CD Projekt Red, Ciri’nin yeni sinematik fragmanını gösterdi; Geralt kısa bir an göründü. Lady Gaga’nın oyunda bir kötü karakteri oynayacağı açıklandı ve Gaga kostümüyle sahneye çıktı. Matthew Lewis ve Travis Fimmel de kadroda. Oyun 2028’de bekleniyor; net bir çıkış tarihi yok. The Witcher 4, gecede Most Anticipated ödülünü de kazandı.',
     why: 'Gece, sadece oyun değil yıldız ekonomisi de konuştu. Lady Gaga’nın sahneye çıkışı, CDPR’ın sinematik fragman geleneğini yeni bir seviyeye taşıdı. Ama 2028 penceresi, hype ile gerçeklik arasındaki mesafeyi de hatırlatıyor.',
     prompts: [
@@ -624,6 +626,7 @@ export const segments: Segment[] = [
     title: 'Capcom’dan tam paket: Requiem, Fragments, Veronica.',
     accent: 'coral',
     variant: 'trailer',
+    subtitle: 'Requiem DLC’si, Fragments ve Veronica; Capcom’dan tam paket.',
     body: 'Resident Evil Requiem: Echoes of Spencer DLC’si 19 Mart 2027’de çıkıyor. Resident Evil Fragments adlı animasyon antolojisi 2027’de geliyor. Resident Evil Veronica, sonbahar 2027 penceresiyle yeni bir hikâye fragmanı aldı. Ayrıca Resident Evil filmi Best Adaptation ödülünü kazandı.',
     why: 'Capcom, oyun + DLC + anime + film ile seriyi tek gecede bir franchise şovuna çevirdi. Requiem Best Narrative’de yarışıyor; Veronica ise Most Anticipated listesinde. Resident Evil, 2026’nın en geniş transmedya hamlesi.',
     prompts: [
@@ -886,7 +889,7 @@ export const segments: Segment[] = [
     accent: 'coral',
     variant: 'social',
     body: 'GTA VI, 9 adaylıkta 8 ödül aldı; Rockstar’ın ilk GOTY’si. X’te bir kesim “on yılın oyunu” ve “tarih yazdı” derken, bir kesim “bir ayda GOTY olur mu?” ve “ödüller satın alındı” eleştirileri yaptı. Açılıştaki final mission montajı da spoiler tartışmasını büyüttü.',
-    why: 'Ödül tartışması artık oyunun kendisi kadar büyük. Bu bölüm, geceyi kapatmadan önce sosyal medyadaki iki kampı ve ödül kültürünü konuşmak için. Bizim masanın cevabı ne olacak?',
+    why: 'Ödül tartışması artık oyunun kendisi kadar büyük. Geceyi kapatmadan önce sosyal medyadaki iki kampı ve ödül kültürünü konuşuyoruz.',
     camps: [
       {
         label: '“Tarih yazdı.”',

@@ -1,149 +1,109 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Agenda } from './components/Agenda'
-import { CategorySection } from './components/CategorySection'
-import { Closing } from './components/Closing'
-import { ControlBar } from './components/ControlBar'
-import { Header } from './components/Header'
-import { Hero } from './components/Hero'
-import { MomentSection } from './components/MomentSection'
-import { RecapSection } from './components/RecapSection'
-import { WallSection } from './components/WallSection'
+import { HostBar } from './components/HostBar'
+import { NotesDrawer } from './components/NotesDrawer'
+import { CategorySlide } from './components/slides/CategorySlide'
+import { ClosingSlide } from './components/slides/ClosingSlide'
+import { MomentSlide } from './components/slides/MomentSlide'
+import { RecapSlide } from './components/slides/RecapSlide'
+import { TitleSlide } from './components/slides/TitleSlide'
+import { WallSlide } from './components/slides/WallSlide'
 import { segments } from './data/show'
-import {
-  useActiveSegment,
-  useIstanbulClock,
-  useRevealedWinners,
-  useShowTimer,
-} from './hooks/useShowState'
+import { useShowTimer } from './hooks/useShowState'
 
 const segmentIds = segments.map((segment) => segment.id)
 
 export default function App() {
-  const clock = useIstanbulClock()
-  const activeId = useActiveSegment(segmentIds)
-  const {
-    elapsed,
-    running,
-    toggle: toggleTimer,
-    reset: resetTimer,
-  } = useShowTimer()
-  const { revealed, reveal, resetAll } = useRevealedWinners()
-
+  const [index, setIndex] = useState(() => {
+    const hash = window.location.hash.replace('#', '')
+    const hashIndex = segmentIds.indexOf(hash)
+    return hashIndex >= 0 ? hashIndex : 0
+  })
   const [agendaOpen, setAgendaOpen] = useState(false)
   const [notesOpen, setNotesOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const [toast, setToast] = useState<string | null>(null)
-  const toastTimer = useRef<number | null>(null)
+  const [hostOpen, setHostOpen] = useState(false)
 
-  const currentIndex = Math.max(
-    0,
-    segments.findIndex((segment) => segment.id === activeId),
-  )
-  const current = segments[currentIndex] ?? segments[0]
-  const canReveal =
-    current.type === 'category' && !revealed.has(current.id)
+  const { elapsed, running, toggle: toggleTimer, reset: resetTimer } =
+    useShowTimer()
 
-  const showToast = useCallback((message: string) => {
-    setToast(message)
-    if (toastTimer.current !== null) {
-      window.clearTimeout(toastTimer.current)
-    }
-    toastTimer.current = window.setTimeout(() => setToast(null), 2400)
+  const current = segments[index] ?? segments[0]
+  const total = segments.length
+
+  const goTo = useCallback((id: string) => {
+    const nextIndex = segmentIds.indexOf(id)
+    if (nextIndex < 0) return
+    setIndex(nextIndex)
+    setAgendaOpen(false)
+    history.replaceState(null, '', `#${id}`)
   }, [])
-
-  useEffect(() => {
-    return () => {
-      if (toastTimer.current !== null) {
-        window.clearTimeout(toastTimer.current)
-      }
-    }
-  }, [])
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  useEffect(() => {
-    document.body.classList.toggle('notes-open', notesOpen)
-    return () => document.body.classList.remove('notes-open')
-  }, [notesOpen])
-
-  const goTo = useCallback(
-    (id: string) => {
-      setAgendaOpen(false)
-      const node = document.getElementById(id)
-      if (!node) return
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      node.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
-      history.replaceState(null, '', `#${id}`)
-    },
-    [],
-  )
 
   const next = useCallback(() => {
-    const target = segments[Math.min(segments.length - 1, currentIndex + 1)]
-    if (target) goTo(target.id)
-  }, [currentIndex, goTo])
+    setIndex((value) => Math.min(segments.length - 1, value + 1))
+  }, [])
 
   const prev = useCallback(() => {
-    const target = segments[Math.max(0, currentIndex - 1)]
-    if (target) goTo(target.id)
-  }, [currentIndex, goTo])
+    setIndex((value) => Math.max(0, value - 1))
+  }, [])
 
-  const revealCurrent = useCallback(() => {
-    if (current.type === 'category') {
-      if (revealed.has(current.id)) {
-        showToast('Bu kategorinin kazananı zaten açık.')
-        return
-      }
-      reveal(current.id)
-      showToast(`Kazanan açıldı: ${current.winner.title}`)
-      return
-    }
-    showToast('Bu bölümde kazanan yok.')
-  }, [current, revealed, reveal, showToast])
+  const toggleAgenda = useCallback(() => {
+    setNotesOpen(false)
+    setHostOpen(false)
+    setAgendaOpen((value) => !value)
+  }, [])
 
   const toggleNotes = useCallback(() => {
-    setNotesOpen((value) => {
-      showToast(value ? 'Sunucu notları kapatıldı.' : 'Sunucu notları açıldı.')
-      return !value
-    })
-  }, [showToast])
+    setAgendaOpen(false)
+    setHostOpen(false)
+    setNotesOpen((value) => !value)
+  }, [])
+
+  const toggleHost = useCallback(() => {
+    setAgendaOpen(false)
+    setNotesOpen(false)
+    setHostOpen((value) => !value)
+  }, [])
+
+  const closeOverlays = useCallback(() => {
+    setAgendaOpen(false)
+    setNotesOpen(false)
+    setHostOpen(false)
+  }, [])
 
   const toggleFullscreen = useCallback(() => {
     if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen?.().catch(() => {
-        showToast('Tam ekran bu tarayıcıda açılamadı.')
-      })
+      document.documentElement.requestFullscreen?.().catch(() => undefined)
     } else {
       document.exitFullscreen?.().catch(() => undefined)
     }
-  }, [showToast])
+  }, [])
 
   const handlers = useRef({
     agendaOpen,
-    goTo,
+    notesOpen,
+    hostOpen,
     next,
     prev,
-    toggleTimer,
+    toggleAgenda,
     toggleNotes,
-    revealCurrent,
+    toggleHost,
+    toggleTimer,
     toggleFullscreen,
+    closeOverlays,
   })
 
   useEffect(() => {
     handlers.current = {
       agendaOpen,
-      goTo,
+      notesOpen,
+      hostOpen,
       next,
       prev,
-      toggleTimer,
+      toggleAgenda,
       toggleNotes,
-      revealCurrent,
+      toggleHost,
+      toggleTimer,
       toggleFullscreen,
+      closeOverlays,
     }
   })
 
@@ -162,36 +122,47 @@ export default function App() {
 
       const h = handlers.current
       if (event.key === 'Escape') {
-        setAgendaOpen(false)
+        h.closeOverlays()
         return
       }
-      if (h.agendaOpen) return
+      if (h.agendaOpen || h.notesOpen) return
 
       switch (event.key) {
         case 'ArrowRight':
         case 'ArrowDown':
+        case 'PageDown':
           event.preventDefault()
           h.next()
           break
         case 'ArrowLeft':
         case 'ArrowUp':
+        case 'PageUp':
           event.preventDefault()
           h.prev()
           break
+        case 'Home':
+          event.preventDefault()
+          setIndex(0)
+          break
+        case 'End':
+          event.preventDefault()
+          setIndex(segments.length - 1)
+          break
         case 'r':
         case 'R':
-          setAgendaOpen(true)
+          h.toggleAgenda()
           break
         case 'n':
         case 'N':
           h.toggleNotes()
           break
-        case 'w':
-        case 'W':
-          h.revealCurrent()
+        case 'h':
+        case 'H':
+          h.toggleHost()
           break
         case 't':
         case 'T':
+          setHostOpen(true)
           h.toggleTimer()
           break
         case 'f':
@@ -208,99 +179,79 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    const hash = window.location.hash.replace('#', '')
-    if (!hash || !segmentIds.includes(hash)) return
-    const id = window.setTimeout(() => {
-      document.getElementById(hash)?.scrollIntoView({ block: 'start' })
-    }, 60)
-    return () => window.clearTimeout(id)
+    history.replaceState(null, '', `#${current.id}`)
+  }, [current.id])
+
+  useEffect(() => {
+    const onHash = () => {
+      const hashIndex = segmentIds.indexOf(window.location.hash.replace('#', ''))
+      if (hashIndex >= 0) setIndex(hashIndex)
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
   }, [])
+
+  const renderSlide = () => {
+    switch (current.type) {
+      case 'opening':
+        return <TitleSlide segment={current} index={index} total={total} />
+      case 'recap':
+        return <RecapSlide segment={current} index={index} total={total} />
+      case 'category':
+        return <CategorySlide segment={current} index={index} total={total} />
+      case 'moment':
+        return <MomentSlide segment={current} index={index} total={total} />
+      case 'wall':
+        return <WallSlide segment={current} index={index} total={total} />
+      case 'closing':
+        return <ClosingSlide segment={current} index={index} total={total} />
+    }
+  }
 
   return (
     <>
-      <a className="skip-link" href="#ozet">
-        İçeriğe geç
+      <a className="skip-link" href="#deck">
+        Sunuma geç
       </a>
-
-      <Header
-        clock={clock}
-        notesOpen={notesOpen}
-        scrolled={scrolled}
-        onAgenda={() => setAgendaOpen(true)}
-        onNotes={toggleNotes}
-      />
-
-      <main id="icerik">
-        <Hero
-          onAgenda={() => setAgendaOpen(true)}
-          onStart={() => goTo('ozet')}
-          onJump={goTo}
-        />
-
-        {segments.slice(1, -1).map((segment) => {
-          if (segment.type === 'recap') {
-            return <RecapSection key={segment.id} segment={segment} />
-          }
-          if (segment.type === 'category') {
-            return (
-              <CategorySection
-                key={segment.id}
-                segment={segment}
-                revealed={revealed.has(segment.id)}
-                onReveal={() => {
-                  reveal(segment.id)
-                  showToast(`Kazanan açıldı: ${segment.winner.title}`)
-                }}
-              />
-            )
-          }
-          if (segment.type === 'moment') {
-            return <MomentSection key={segment.id} segment={segment} />
-          }
-          if (segment.type === 'wall') {
-            return <WallSection key={segment.id} segment={segment} />
-          }
-          return null
-        })}
-
-        <Closing onTop={() => goTo('acilis')} />
+      <main className="deck" id="deck">
+        <div className="deck-stage" key={current.id}>
+          {renderSlide()}
+        </div>
       </main>
 
-      <ControlBar
+      <HostBar
+        open={hostOpen}
         current={current}
-        index={currentIndex}
-        total={segments.length}
-        notesOpen={notesOpen}
-        canReveal={canReveal}
+        index={index}
+        total={total}
         elapsed={elapsed}
         running={running}
+        onClose={() => setHostOpen(false)}
         onPrev={prev}
         onNext={next}
-        onAgenda={() => setAgendaOpen(true)}
+        onAgenda={toggleAgenda}
         onNotes={toggleNotes}
-        onReveal={revealCurrent}
         onToggleTimer={toggleTimer}
+        onFullscreen={toggleFullscreen}
       />
 
       <Agenda
         open={agendaOpen}
         segments={segments}
-        activeId={activeId}
-        revealed={revealed}
+        activeId={current.id}
         onClose={() => setAgendaOpen(false)}
         onJump={goTo}
-        onReset={() => {
-          resetAll()
-          showToast('Kazanan açıklamaları sıfırlandı.')
-        }}
-        onResetTimer={() => {
-          resetTimer()
-          showToast('Kronometre sıfırlandı.')
-        }}
+        onResetTimer={resetTimer}
       />
 
-      <div className={`toast ${toast ? 'is-visible' : ''}`} role="status" aria-live="polite">
-        {toast}
+      <NotesDrawer
+        open={notesOpen}
+        segment={current}
+        onClose={() => setNotesOpen(false)}
+      />
+
+      <div className="sr-only" aria-live="polite">
+        {index + 1} / {total} · {current.title}
       </div>
     </>
   )
