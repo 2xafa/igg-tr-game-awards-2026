@@ -54,6 +54,17 @@ Bu dosya siteye eklenmedi; yayının indie tarafını genişletmek için yapıla
 - Duyuru duvarından önce veya sonra 1 slayt: Day of the Devs’ten Hoot, Chums, Twin Peaks: The Game, Demi.
 - Kapanış özetinde “indie” düğümü: 3 başlık + 1 cümle.
 
+
+## TGA 2026 indie slate (siteye eklendi)
+
+- **Besiege Together** — Spiderling Studios (Birleşik Krallık). 4 oyunculu co-op kuşatma; PC 2027 sonu.
+- **The Fall of Sil Myrrha** — Rundisc (Fransa) / Focus Entertainment. *Chants of Sennaar* evreninde, bir gün içinde kesişen dört yabancı; PS5/Xbox Series/Switch 2/PC.
+- **Veera** — Visai Games (Kanada) / Outersloth. *Venba* sonrası Tamilce aksiyon-macera; PC, tarih yok.
+- **Ovates of the Wheel** — Sabotage Studio (Kanada). Dört mevsim büyüsü, low-poly 3D aksiyon-macera; PC, tarih yok.
+- **Windblown 1.0** — Motion Twin (Fransa). Co-op roguelike 1.0 güncellemesi; PC, 4 Mart 2027.
+- **Nautus** — Magic Design Studios (Fransa) / Arc Games. Denizaltı + ada co-op macerası; Steam Early Access, 11 Mart 2027.
+- **TankRat** — Alpha Channel (Kanada) / Kepler Interactive. Tek oyunculu tank aksiyon-macera; PS5/PC, 15 Ocak 2027.
+
 ## Kaynaklar
 
 - GameSpot — Day of the Devs: The Game Awards 2026 Showcase: https://www.gamespot.com/articles/day-of-the-devs-the-game-awards-2026-showcase-everything-revealed/
@@ -61,3 +72,4 @@ Bu dosya siteye eklenmedi; yayının indie tarafını genişletmek için yapıla
 - Xbox Wire — The Fall of Sil Myrrha: https://news.xbox.com/en-us/2026/12/10/the-fall-of-sil-myrrha-revealed
 - Gameblooms — TGA 2026 duyuruları: https://gameblooms.com/shows/the-game-awards-2026-12-10
 - GamingOnLinux — Wholesome Snack 2026: https://gamingonlinux.com/2026/12/heres-everything-from-the-wholesome-snack-2026-event
+- Gematsu / PC Gamer / Motion Twin / Arc Games / Kepler Interactive duyuruları

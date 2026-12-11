@@ -9,8 +9,9 @@ IGG Türkiye’nin The Game Awards 2026 canlı yayını için hazırlanmış, ya
 ## Ne var?
 
 - 10 kategori: GOTY, Best Game Direction, Best Narrative, Best Art Direction, Games for Impact, Best Community Support, Best Independent Game, Best Debut Indie Game, Best Mobile Game, Best Multiplayer.
-- 5 önemli an: BioShock duyurusu, Big Walk konuşması, The Witcher 4 / Lady Gaga, duyuru duvarı ve sosyal medyadaki GTA VI tartışması.
+- 5 önemli an: **Indie sahnesi**, Big Walk konuşması, The Witcher 4 / Lady Gaga, duyuru duvarı ve sosyal medyadaki GTA VI tartışması. BioShock: Memento Mori, duyuru duvarında öne çıkan kart.
 - 18 slayt. Süre etiketi yok; yalnızca slayt sayacı var.
+- Indie sahnesinde 7 duyuru: Besiege Together, The Fall of Sil Myrrha, Veera, Ovates of the Wheel, Windblown 1.0, Nautus ve TankRat.
 - Kazananlar doğrudan açık. Kazanan kartlarında ve aday listelerinde gerçek oyun kapakları / bannerları kullanılıyor.
 - Best Game Direction’da yönetmenler, Best Art Direction’da sanat yönetmenleri yer alıyor.
 - Her slayt 16:9 sunum ekranına tam sığacak şekilde tasarlandı; sayfa kaydırma yok, slaytlar arasında ok tuşlarıyla geçiliyor.

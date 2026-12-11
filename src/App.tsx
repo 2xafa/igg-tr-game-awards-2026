@@ -4,6 +4,7 @@ import { HostBar } from './components/HostBar'
 import { NotesDrawer } from './components/NotesDrawer'
 import { CategorySlide } from './components/slides/CategorySlide'
 import { ClosingSlide } from './components/slides/ClosingSlide'
+import { IndieSlide } from './components/slides/IndieSlide'
 import { MomentSlide } from './components/slides/MomentSlide'
 import { RecapSlide } from './components/slides/RecapSlide'
 import { TitleSlide } from './components/slides/TitleSlide'
@@ -190,6 +191,8 @@ export default function App() {
         return <CategorySlide segment={current} index={index} total={total} />
       case 'moment':
         return <MomentSlide segment={current} index={index} total={total} />
+      case 'indie':
+        return <IndieSlide segment={current} index={index} total={total} />
       case 'wall':
         return <WallSlide segment={current} index={index} total={total} />
       case 'closing':

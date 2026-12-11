@@ -64,7 +64,7 @@ export function Agenda({
 
   const categoryCount = segments.filter((segment) => segment.type === 'category').length
   const momentCount = segments.filter(
-    (segment) => segment.type === 'moment' || segment.type === 'wall',
+    (segment) => segment.type === 'moment' || segment.type === 'wall' || segment.type === 'indie',
   ).length
 
   return (

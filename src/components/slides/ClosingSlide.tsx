@@ -1,5 +1,5 @@
 import { segments } from '../../data/show'
-import type { CategorySegment, MomentSegment, WallSegment } from '../../data/show'
+import type { CategorySegment, IndieSegment, MomentSegment, WallSegment } from '../../data/show'
 import { getBanner } from '../../data/banners'
 import { SlideChrome, SlideFoot } from '../Chrome'
 
@@ -13,8 +13,8 @@ export function ClosingSlide({ index, total }: ClosingSlideProps) {
     (segment): segment is CategorySegment => segment.type === 'category',
   )
   const moments = segments.filter(
-    (segment): segment is MomentSegment | WallSegment =>
-      segment.type === 'moment' || segment.type === 'wall',
+    (segment): segment is MomentSegment | WallSegment | IndieSegment =>
+      segment.type === 'moment' || segment.type === 'wall' || segment.type === 'indie',
   )
 
   return (

@@ -102,12 +102,29 @@ export interface MomentSegment {
   }[]
 }
 
+export interface IndieSegment {
+  type: 'indie'
+  id: string
+  no: string
+  order: string
+  start: string
+  duration: number
+  kicker: string
+  title: string
+  accent: Accent
+  intro: string
+  notes: string[]
+  prompts: string[]
+  transition: string
+}
+
 export interface WallItem {
   title: string
   kind: string
   detail: string
   meta: string
   accent: Accent
+  featured?: boolean
 }
 
 export interface WallSegment {
@@ -143,6 +160,7 @@ export type Segment =
   | RecapSegment
   | CategorySegment
   | MomentSegment
+  | IndieSegment
   | WallSegment
   | ClosingSegment
 
@@ -317,38 +335,37 @@ const rawSegments: Segment[] = [
       'Ağustos 2026’da 100 milyon oyuncuya ulaştı. Hidden Mountain Chapter 3, 16 Eylül 2026’da yayınlandı.',
       'Oyun ücretsiz; açık dünya, dövüş, meslekler ve co-op içeriyor. Mobil sürümdeki performans ve dosya boyutu tartışmaları hâlâ masada.',
       'Adaylar arasında Pokémon Champions ve Monster Hunter Outlanders gibi büyük markalar vardı. Jüri NetEase’in prodüksiyon ölçeğini ödüllendirdi.',
-      'Geçiş: “Mobilde bu kadar büyük bir dünya varken, sırada su altında bir şehir var...”',
+      'Geçiş: “Mobilde bu kadar büyük bir dünya varken, sırada geceden indie duyurular var...”',
     ],
     transition:
-      'Mobilde bu kadar büyük bir dünya varken, sırada su altında bir şehir var...',
+      'Mobilde bu kadar büyük bir dünya varken, sırada geceden indie duyurular var...',
   },
   {
-    type: 'moment',
-    id: 'bioshock',
+    type: 'indie',
+    id: 'indie-sahnesi',
     no: '05',
     order: 'AN 01',
     start: '00:18',
-    duration: 3,
+    duration: 4,
     kicker: 'AN',
-    title: 'BioShock geri döndü: iki kez.',
-    accent: 'cyan',
-    variant: 'announcement',
-    subtitle: 'Aynı gecede iki duyuru: Memento Mori ve orijinal oyunun remake’i.',
-    body: 'Manni L. Perez’in Best Performance zaferinin hemen ardından BioShock: Memento Mori teaser’ı geldi. Ardından orijinal BioShock’ın remake’i duyuruldu. Remake 2028 başında PS5, PC ve Xbox Series X için çıkacak; Memento Mori’nin tarihi yok. Aynı gecede Ken Levine’ın Judas’ı da 2027 penceresiyle göründü.',
-    why: '13 yıl aradan sonra serinin dönüşü; üstelik aynı gecede yeni oyun ve remake. BioShock mirası, iki farklı nesilde yeniden kuruluyor. Rapture’a dönüş, gecenin en net “nostalji + yeni nesil” hamlesi.',
-    prompts: [
-      'Remake + yeni oyun aynı gecede: heyecan mı, kafa karışıklığı mı?',
-      'BioShock’u BioShock yapan şey neydi?',
-      'Judas’ın gölgesi Memento Mori’yi etkiler mi?',
-    ],
+    title: 'Indie sahnesi',
+    accent: 'violet',
+    intro:
+      'Geceden öne çıkan yedi bağımsız duyuru: ekipleri, yayıncıları ve hikâyeleriyle.',
     notes: [
-      'Memento Mori teaser’ı karlı bir deniz feneri ve ölü kâşiflerle açıldı; atmosferik ama hikâye vermedi.',
-      'BioShock remake’i 2028 başında PS5, PC ve Xbox Series X’e geliyor. Orijinal oyunun yeniden yapımı.',
-      'Judas, Ken Levine’ın yeni stüdyosu Ghost Story Games’ten; 2027 penceresi ve dallanan anlatı sistemiyle gösterildi.',
-      'Konuşma notu: “Memento Mori ne anlatıyor?” sorusuna cevap yok. Elimizde sadece ton ve isim var. Bu yüzden hype’ı ölçmek için erken.',
+      'Bu slayt, gecede öne çıkan yedi indie duyuruyu tek yerde topluyor; hepsi ayrı ayrı konuşulabilir.',
+      'Besiege Together: Spiderling Studios (Birleşik Krallık), dört kişilik co-op kuşatma; PC 2027 sonu.',
+      'The Fall of Sil Myrrha: Rundisc (Fransa) ve Focus Entertainment; Chants of Sennaar evreninde bir günlük hikâye.',
+      'Veera: Visai Games (Kanada); Venba sonrası Tamilce aksiyon-macera. Ovates of the Wheel: Sabotage Studio; dört mevsim büyüsü.',
+      'Windblown 1.0: Motion Twin; 4 Mart 2027. Nautus: Magic Design Studios / Arc Games; 11 Mart 2027 Early Access. TankRat: Alpha Channel / Kepler; 15 Ocak 2027.',
+      'Geçiş: “Şimdi savaşsız bir çok oyunculu deneyime geçiyoruz...”',
     ],
-    transition:
-      'BioShock’tan sonra savaşsız birçok oyunculu deneyime geçiyoruz.',
+    prompts: [
+      'Hangi indie duyuru sizin için en büyük sürprizdi?',
+      'Bu yedi oyundan hangisi Türkiye’de en çok konuşulur?',
+      'Büyük stüdyoların gölgesinde indie duyurular yeterince görünür mü?',
+    ],
+    transition: 'Şimdi savaşsız birçok oyunculu deneyime geçiyoruz...',
   },
   {
     type: 'category',
@@ -735,6 +752,15 @@ const rawSegments: Segment[] = [
     intro:
       'KOTOR’dan Persona 6’ya, Injustice 3’ten Ace Attorney’ye: tek slayta sığdıramayacağımız ama konuşmadan geçemeyeceğimiz duyurular.',
     items: [
+      {
+        title: 'BioShock: Memento Mori',
+        kind: 'DÜNYA PRÖMİYERİ',
+        detail:
+          'Manni L. Perez’in Best Performance zaferinin hemen ardından Memento Mori teaser’ı geldi; ardından orijinal BioShock’ın remake’i duyuruldu. Remake 2028 başında PS5, PC ve Xbox Series X için çıkacak. Aynı gecede Ken Levine’ın Judas’ı da 2027 penceresiyle göründü.',
+        meta: 'Memento Mori · TBA / Remake · 2028',
+        accent: 'cyan',
+        featured: true,
+      },
       {
         title: 'Star Wars: Knights of the Old Republic',
         kind: 'REMAKE',

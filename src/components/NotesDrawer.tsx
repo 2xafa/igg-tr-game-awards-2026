@@ -23,7 +23,7 @@ export function NotesDrawer({ open, segment, onClose }: NotesDrawerProps) {
       ? openingNotes
       : segment.type === 'recap'
         ? [segment.summary, ...segment.bullets]
-        : segment.type === 'category' || segment.type === 'moment' || segment.type === 'wall'
+        : segment.type === 'category' || segment.type === 'moment' || segment.type === 'wall' || segment.type === 'indie'
           ? segment.notes
           : ['Kapanış: sohbetten gelen soruları toplayın; bir sonraki yayın için duyuru bırakın.']
 
@@ -35,7 +35,7 @@ export function NotesDrawer({ open, segment, onClose }: NotesDrawerProps) {
   const transition =
     segment.type === 'opening'
       ? openingTransition
-      : segment.type === 'category' || segment.type === 'moment'
+      : segment.type === 'category' || segment.type === 'moment' || segment.type === 'indie'
         ? segment.transition
         : undefined
 
