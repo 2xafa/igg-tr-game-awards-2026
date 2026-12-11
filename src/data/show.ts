@@ -629,34 +629,6 @@ const rawSegments: Segment[] = [
       'Sanat ödülünden sonra hikâye kategorisine geçelim...',
   },
   {
-    type: 'moment',
-    id: 'resident-evil',
-    no: '13',
-    order: 'AN 04',
-    start: '00:55',
-    duration: 3,
-    kicker: 'AN',
-    title: 'Capcom’dan tam paket: Requiem, Fragments, Veronica.',
-    accent: 'coral',
-    variant: 'trailer',
-    subtitle: 'Requiem DLC’si, Fragments ve Veronica; Capcom’dan tam paket.',
-    body: 'Resident Evil Requiem: Echoes of Spencer DLC’si 19 Mart 2027’de çıkıyor. Resident Evil Fragments adlı animasyon antolojisi 2027’de geliyor. Resident Evil Veronica, sonbahar 2027 penceresiyle yeni bir hikâye fragmanı aldı. Ayrıca Resident Evil filmi Best Adaptation ödülünü kazandı.',
-    why: 'Capcom, oyun + DLC + anime + film ile seriyi tek gecede bir franchise şovuna çevirdi. Requiem Best Narrative’de yarışıyor; Veronica ise Most Anticipated listesinde. Resident Evil, 2026’nın en geniş transmedya hamlesi.',
-    prompts: [
-      'Transmedya stratejisi oyunun önüne mi geçiyor?',
-      'Requiem DLC’si ana hikâyeyi tamamlıyor mu?',
-      'Veronica remake’i hangi beklentiyi taşıyor?',
-    ],
-    notes: [
-      'Requiem: Echoes of Spencer, 19 Mart 2027’de çıkacak; Umbrella’nın kurucusunu avladığınız bir “prelude”.',
-      'Resident Evil Fragments, her bölümü farklı bir animasyon stüdyosundan gelen antoloji; 2027.',
-      'Resident Evil Veronica, sonbahar 2027; Claire ve Chris Redfield’ın zombi salgınıyla mücadelesi.',
-      'Resident Evil filmi (Zach Cregger) Best Adaptation’ı kazandı. Capcom’un sinema tarafı da gecede ödül aldı.',
-      'Geçiş: “Şimdi ana hikâye kategorisine geçelim...”',
-    ],
-    transition: 'Şimdi ana hikâye kategorisine geçelim...',
-  },
-  {
     type: 'category',
     id: 'narrative',
     no: '14',
@@ -969,9 +941,7 @@ const rawSegments: Segment[] = [
   },
 ]
 
-export const segments = rawSegments.filter(
-  (segment) => segment.id !== 'resident-evil',
-)
+export const segments = rawSegments
 
 export const sources = [
   {
