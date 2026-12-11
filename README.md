@@ -63,7 +63,6 @@ Site GitHub Pages’te yayınlanır.
 - Kaynak: `main`
 - Yayın çıktısı: `gh-pages` (Vite build)
 - Vite `base`: `/igg-tr-game-awards-2026/` (repo adıyla eşleşir)
-- `.github/workflows/deploy.yml`: otomatik deploy için hazır; `workflow` yetkisi olan bir token ile `main` dalına eklendiğinde push’larda çalışır.
 
 Farklı bir repo adı veya custom domain kullanılırsa `vite.config.ts` içindeki `base` güncellenmelidir.
 
