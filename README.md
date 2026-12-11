@@ -57,11 +57,13 @@ npm run preview
 
 ## Yayın
 
-Site GitHub Pages’e GitHub Actions ile deploy edilir. `main` dalına push, build + deploy workflow’unu tetikler.
+Site GitHub Pages’te yayınlanır.
 
-- Repo: https://github.com/2xafa/igg-tr-game-awards-2026
+- Canlı: https://2xafa.github.io/igg-tr-game-awards-2026/
+- Kaynak: `main`
+- Yayın çıktısı: `gh-pages` (Vite build)
 - Vite `base`: `/igg-tr-game-awards-2026/` (repo adıyla eşleşir)
-- Pages kaynağı: GitHub Actions
+- `.github/workflows/deploy.yml`: otomatik deploy için hazır; `workflow` yetkisi olan bir token ile `main` dalına eklendiğinde push’larda çalışır.
 
 Farklı bir repo adı veya custom domain kullanılırsa `vite.config.ts` içindeki `base` güncellenmelidir.
 
