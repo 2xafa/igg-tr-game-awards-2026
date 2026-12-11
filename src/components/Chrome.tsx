@@ -2,12 +2,11 @@ import { Logo } from './Shapes'
 
 interface SlideChromeProps {
   tone: 'light' | 'dark'
-  no: string
-  start: string
-  duration: number
+  index: number
+  total: number
 }
 
-export function SlideChrome({ tone, no, start, duration }: SlideChromeProps) {
+export function SlideChrome({ tone, index, total }: SlideChromeProps) {
   return (
     <header className={`slide-chrome tone-${tone}`}>
       <div className="chrome-brand">
@@ -20,9 +19,8 @@ export function SlideChrome({ tone, no, start, duration }: SlideChromeProps) {
           <span className="chrome-live-dot" aria-hidden="true" />
           Canlı
         </span>
-        <span className="chrome-index">{no} / 19</span>
-        <span className="chrome-time">
-          {start} · {duration} dk
+        <span className="chrome-index">
+          {String(index + 1).padStart(2, '0')} / {total}
         </span>
       </div>
     </header>

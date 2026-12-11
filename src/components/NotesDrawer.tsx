@@ -52,9 +52,7 @@ export function NotesDrawer({ open, segment, onClose }: NotesDrawerProps) {
           <div>
             <span className="notes-kicker">Sunucu paneli</span>
             <h2 id="notes-title">{segment.title}</h2>
-            <p>
-              {segment.no} / 19 · {segment.start} · {segment.duration} dk
-            </p>
+            <p>{segment.kicker}</p>
           </div>
           <button type="button" className="notes-close" onClick={onClose} aria-label="Kapat" ref={closeRef}>
             <CloseIcon />

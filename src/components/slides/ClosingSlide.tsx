@@ -1,70 +1,92 @@
-import type { ClosingSegment } from '../../data/show'
-import { event } from '../../data/show'
+import { segments } from '../../data/show'
+import type { CategorySegment, MomentSegment, WallSegment } from '../../data/show'
+import { getBanner } from '../../data/banners'
 import { SlideChrome, SlideFoot } from '../Chrome'
-import { ClosingShapes, ExternalIcon } from '../Shapes'
 
 interface ClosingSlideProps {
-  segment: ClosingSegment
   index: number
   total: number
 }
 
-export function ClosingSlide({ segment, index, total }: ClosingSlideProps) {
+export function ClosingSlide({ index, total }: ClosingSlideProps) {
+  const categories = segments.filter(
+    (segment): segment is CategorySegment => segment.type === 'category',
+  )
+  const moments = segments.filter(
+    (segment): segment is MomentSegment | WallSegment =>
+      segment.type === 'moment' || segment.type === 'wall',
+  )
+
   return (
     <section className="slide closing-slide" aria-labelledby="closing-heading">
-      <SlideChrome
-        tone="light"
-        no={segment.no}
-        start={segment.start}
-        duration={segment.duration}
-      />
+      <SlideChrome tone="light" index={index} total={total} />
 
-      <div className="slide-main closing-main">
-        <div className="closing-copy">
-          <p className="slide-kicker">Kapanış · {segment.start}</p>
-          <h2 id="closing-heading" className="closing-heading">
-            İyi yayınlar<span>.</span>
-          </h2>
-          <p className="closing-deck">
-            Geceyi 86 dakikada konuştuk. Sorularınızı sohbete bırakın; bir
-            sonraki yayında görüşürüz.
-          </p>
-          <div className="closing-links">
-            <a href={event.youtube} target="_blank" rel="noreferrer">
-              YouTube
-              <ExternalIcon />
-            </a>
-            <a href={event.x} target="_blank" rel="noreferrer">
-              X / Twitter
-              <ExternalIcon />
-            </a>
-            <a href={event.instagram} target="_blank" rel="noreferrer">
-              Instagram
-              <ExternalIcon />
-            </a>
+      <div className="slide-main summary-main">
+        <div className="slide-title-row">
+          <div>
+            <p className="slide-kicker">Kapanış</p>
+            <h2 id="closing-heading" className="slide-heading">
+              Program özeti
+            </h2>
           </div>
-          <p className="closing-disclaimer">
-            IGG Türkiye’nin bağımsız değerlendirmesi. The Game Awards ile resmi
-            bir bağlantısı yoktur.
+          <p className="slide-description">
+            10 kategori, 5 an ve geceyi taşıyan oyunlar. Yayının tek bakışta
+            haritası.
           </p>
         </div>
 
-        <div className="closing-side">
-          <ClosingShapes />
-          <div className="closing-takeaways">
-            <div>
-              <span>01</span>
-              <p>GTA VI, 9 adaylıkta 8 ödülle Rockstar’ın ilk GOTY’sini aldı.</p>
+        <div className="summary-board">
+          <section className="summary-column" aria-label="Kategoriler ve kazananlar">
+            <h3>
+              <span className="summary-count">10</span>
+              Kategori
+            </h3>
+            <div className="summary-list summary-categories">
+              {categories.map((category) => {
+                const banner = getBanner(category.winner.title)
+                return (
+                  <article className="summary-category" key={category.id}>
+                    <span className="summary-index">{category.order}</span>
+                    <span className="summary-thumb-wrap">
+                      {banner ? (
+                        <img className="summary-thumb" src={banner} alt="" />
+                      ) : (
+                        <span className="summary-thumb summary-thumb-fallback" aria-hidden="true" />
+                      )}
+                    </span>
+                    <span className="summary-copy">
+                      <span className="summary-label">{category.title}</span>
+                      <strong>{category.winner.title}</strong>
+                    </span>
+                  </article>
+                )
+              })}
             </div>
-            <div>
-              <span>02</span>
-              <p>Big Walk iki ödül kazandı; konuşması geceyi ikiye böldü.</p>
+          </section>
+
+          <section className="summary-column" aria-label="Önemli anlar">
+            <h3>
+              <span className="summary-count">05</span>
+              An
+            </h3>
+            <div className="summary-list summary-moments">
+              {moments.map((moment) => (
+                <article className="summary-moment" key={moment.id}>
+                  <span className="summary-index">{moment.order}</span>
+                  <span className="summary-copy">
+                    <span className="summary-label">
+                      {moment.type === 'wall' ? 'Duyurular' : 'Önemli an'}
+                    </span>
+                    <strong>{moment.title}</strong>
+                  </span>
+                </article>
+              ))}
             </div>
-            <div>
-              <span>03</span>
-              <p>Zelda: Ocarina of Time, Best Art Direction ile tek sürprizi yaptı.</p>
-            </div>
-          </div>
+            <p className="summary-note">
+              IGG Türkiye’nin bağımsız değerlendirmesi. The Game Awards ile
+              resmi bir bağlantısı yoktur.
+            </p>
+          </section>
         </div>
       </div>
 

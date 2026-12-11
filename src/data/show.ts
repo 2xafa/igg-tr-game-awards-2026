@@ -10,6 +10,7 @@ export type Accent =
 export interface Game {
   title: string
   studio: string
+  credit?: string
 }
 
 export interface OpeningSegment {
@@ -152,13 +153,10 @@ export const event = {
   city: 'İstanbul',
   ceremonyDate: '10 Aralık 2026',
   ceremonyPlace: 'Peacock Theater, Los Angeles',
-  plannedMinutes: 86,
-  windowMinutes: 90,
   people: '3–4 kişilik masa',
   categories: 10,
-  moments: 6,
+  moments: 5,
   youtube: 'https://www.youtube.com/@iggturkiye',
-  x: 'https://x.com/igg_turkiye',
   instagram: 'https://instagram.com/igg_turkiye',
   community: 'https://kommunity.com/indie-games-groups-turkiye',
   repo: 'https://github.com/2xafa/igg-tr-game-awards-2026',
@@ -166,13 +164,12 @@ export const event = {
 
 export const openingNotes = [
   'Hoş geldiniz: “IGG Türkiye’nin The Game Awards 2026 değerlendirmesine hoş geldiniz.” Masadaki herkes kendini kısaca tanıtsın.',
-  'Çerçeve: 10 kategori, 6 önemli an, 86 dakika. Tüm kategorileri değil, geceyi ve indie tarafını konuşuyoruz.',
+  'Çerçeve: 10 kategori ve 5 önemli an. Tüm kategorileri değil, geceyi ve indie tarafını konuşuyoruz.',
   'Sohbet: Yayın boyunca soruları toplayın; kategori aralarında ve kapanışta cevaplayın.',
-  'İlk geçiş: “Dün gece Los Angeles’ta ne oldu? 60 saniyede bakalım.”',
+  'İlk geçiş: “Dün gece Los Angeles’ta ne oldu? Birlikte bakalım.”',
 ]
 
-export const openingTransition =
-  'Şimdi geceyi 60 saniyede özetleyelim.'
+export const openingTransition = 'Şimdi geceye birlikte bakalım.'
 
 export const stats: RecapStat[] = [
   {
@@ -201,7 +198,7 @@ export const stats: RecapStat[] = [
   },
 ]
 
-export const segments: Segment[] = [
+const rawSegments: Segment[] = [
   {
     type: 'opening',
     id: 'acilis',
@@ -230,10 +227,10 @@ export const segments: Segment[] = [
       'Zelda: Ocarina of Time, Best Art Direction ile tek sürprizi yaptı.',
     ],
     social: {
-      label: 'X’TE GECE',
+      label: 'SOSYAL MEDYA',
       text: 'Açılışta GTA VI’nın final mission’ından bir klip gösterildi.',
       note: 'Oyuncuların bir kısmı “daha oyunu bitirmedim” diye tepki gösterdi; bir kısmı bunu “gecenin en büyük hatası” olarak nitelendirdi.',
-      reaction: '“I’m livid man. This sucks. I’m taking my time.” — X’te öne çıkan bir tepki',
+      reaction: '“I’m livid man. This sucks. I’m taking my time.” Sosyal medyada öne çıkan bir tepki.',
     },
   },
   {
@@ -333,7 +330,7 @@ export const segments: Segment[] = [
     start: '00:18',
     duration: 3,
     kicker: 'AN',
-    title: 'BioShock geri döndü — iki kez.',
+    title: 'BioShock geri döndü: iki kez.',
     accent: 'cyan',
     variant: 'announcement',
     subtitle: 'Aynı gecede iki duyuru: Memento Mori ve orijinal oyunun remake’i.',
@@ -351,7 +348,7 @@ export const segments: Segment[] = [
       'Konuşma notu: “Memento Mori ne anlatıyor?” sorusuna cevap yok. Elimizde sadece ton ve isim var. Bu yüzden hype’ı ölçmek için erken.',
     ],
     transition:
-      'BioShock’tan sonra savaşsız bir çok oyunculu deneyime geçiyoruz.',
+      'BioShock’tan sonra savaşsız birçok oyunculu deneyime geçiyoruz.',
   },
   {
     type: 'category',
@@ -374,7 +371,7 @@ export const segments: Segment[] = [
       { title: 'Meccha Chameleon', studio: 'Lemorion_1224' },
       { title: 'Orbitals', studio: 'Shapefarm / Kepler Interactive' },
     ],
-    why: 'Big Walk, silahı olmayan bir çok oyunculu oyun. 2–12 kişilik gruplarla Avustralya’nın Wilsons Prom yarımadasında yürüyor, bulmaca çözüyor ve yakınlık sesli sohbetiyle iletişim kuruyorsunuz. Jüri, CoD, Gears, Marathon ve Orbitals’a karşı “birlikte var olma” tasarımını seçti.',
+    why: 'Big Walk, silahı olmayan birçok oyunculu oyun. 2–12 kişilik gruplarla Avustralya’nın Wilsons Prom yarımadasında yürüyor, bulmaca çözüyor ve yakınlık sesli sohbetiyle iletişim kuruyorsunuz. Jüri, CoD, Gears, Marathon ve Orbitals’a karşı “birlikte var olma” tasarımını seçti.',
     prompts: [
       'Savaşsız multiplayer neden hâlâ nadir?',
       'Big Walk’ın iki ödülü tesadüf mü, aynı tasarımın sonucu mu?',
@@ -437,8 +434,6 @@ export const segments: Segment[] = [
     title: 'Big Walk konuşması: “Free Palestine”',
     accent: 'mint',
     variant: 'speech',
-    contentNote:
-      'Duyarlı içerik: Gazze, Xbox boykotu ve platform politikaları üzerine doğrudan alıntılar içerir.',
     quote: {
       text: 'We just set the table. It’s what players bring to it that makes Big Walk special.',
       by: 'Jake Strasser · House House',
@@ -588,15 +583,33 @@ export const segments: Segment[] = [
     winner: {
       title: 'The Legend of Zelda: Ocarina of Time',
       studio: 'Nintendo',
+      credit: 'Sanat yönetmeni: Aya Shida',
     },
     nominees: [
-      { title: 'Control Resonant', studio: 'Remedy / Annapurna' },
-      { title: 'Grand Theft Auto VI', studio: 'Rockstar Games' },
-      { title: 'MOUSE: P.I. for Hire', studio: 'Fumi / PlaySide' },
-      { title: 'Phantom Blade Zero', studio: 'S-GAME' },
+      {
+        title: 'Control Resonant',
+        studio: 'Remedy / Annapurna',
+        credit: 'Sanat yönetmeni: Elmeri Raitanen',
+      },
+      {
+        title: 'Grand Theft Auto VI',
+        studio: 'Rockstar Games',
+        credit: 'Sanat yönetmeni: Aaron Garbut',
+      },
+      {
+        title: 'MOUSE: P.I. for Hire',
+        studio: 'Fumi / PlaySide',
+        credit: 'Sanat yönetmeni: Michał Rostek',
+      },
+      {
+        title: 'Phantom Blade Zero',
+        studio: 'S-GAME',
+        credit: 'Sanat yönetmeni: Michael Chang',
+      },
       {
         title: 'The Legend of Zelda: Ocarina of Time',
         studio: 'Nintendo',
+        credit: 'Sanat yönetmeni: Aya Shida',
       },
     ],
     why: 'Zelda: Ocarina of Time, Switch 2 için sıfırdan yeniden yapıldı: tamamen yenilenen görseller, seslendirilmiş sahneler, senfonik müzik ve modern kamera. 1998’in Hyrule’su, 2026’nın teknik standartlarıyla yeniden yorumlandı. Bu ödül, GTA VI’nın gecedeki tek kaybı oldu.',
@@ -610,10 +623,10 @@ export const segments: Segment[] = [
       'Yenilikler: tamamen yenilenen görseller, seslendirilmiş cutscene’ler, senfonik müzik, yeni kamera ve hareket, “Threads of Time” ilerleme ekranı.',
       'Oyun 40. yıl kutlamalarının parçası. Nintendo, 2026’nın en çok aday gösterilen yayıncısıydı (12 adaylık).',
       'GTA VI, dokuz adaylıkta sekiz ödül aldı; tek kaybı bu kategoriydi. Bu, jürinin “remake de sanattır” mesajı olarak okunabilir.',
-      'Geçiş: “Sanat ödülünden sonra Capcom’un gecesine bakalım...”',
+      'Geçiş: “Sanat ödülünden sonra hikâye kategorisine geçelim...”',
     ],
     transition:
-      'Sanat ödülünden sonra Capcom’un gecesine bakalım...',
+      'Sanat ödülünden sonra hikâye kategorisine geçelim...',
   },
   {
     type: 'moment',
@@ -672,7 +685,7 @@ export const segments: Segment[] = [
       'GTA VI, 19 Kasım 2026’da çıktı; bu yılın en büyük lansmanı ve 3,79 milyar dolarlık ilk 24 saat satışı.',
       'Hikâye Jason ve Lucia’nın Leonida’daki suç ortaklığına odaklanıyor; çift protagonist ve ilişki sistemleri seri için yeni.',
       'Manni L. Perez, Lucia performansıyla Best Performance’ı kazandı. Rockstar’ın Roger Clark’tan sonra ikinci oyunculuk ödülü.',
-      'Törenin açılış montajı bir final mission klibi gösterdi; X’te spoiler tepkisi büyüdü. Bu, anlatı tartışmasının gölgesi.',
+      'Törenin açılış montajı bir final mission klibi gösterdi; sosyal medyada spoiler tepkisi büyüdü. Bu, anlatı tartışmasının gölgesi.',
       'Spoiler vermeyin: oyunun sonunu, karakter kaderlerini veya final mission’ı anlatmayın.',
       'Geçiş: “Hikâyeden yönetime geçelim...”',
     ],
@@ -690,13 +703,37 @@ export const segments: Segment[] = [
     accent: 'blue',
     description:
       'Oyun yönetimi ve tasarımında vizyon, yenilik ve tutarlılık.',
-    winner: { title: 'Grand Theft Auto VI', studio: 'Rockstar Games' },
+    winner: {
+      title: 'Grand Theft Auto VI',
+      studio: 'Rockstar Games',
+      credit: 'Yönetmen: Rob Nelson',
+    },
     nominees: [
-      { title: 'Control Resonant', studio: 'Remedy / Annapurna' },
-      { title: 'Grand Theft Auto VI', studio: 'Rockstar Games' },
-      { title: 'Phantom Blade Zero', studio: 'S-GAME' },
-      { title: 'Pragmata', studio: 'Capcom' },
-      { title: 'Resident Evil Requiem', studio: 'Capcom' },
+      {
+        title: 'Control Resonant',
+        studio: 'Remedy / Annapurna',
+        credit: 'Yönetmen: Mikael Kasurinen',
+      },
+      {
+        title: 'Grand Theft Auto VI',
+        studio: 'Rockstar Games',
+        credit: 'Yönetmen: Rob Nelson',
+      },
+      {
+        title: 'Phantom Blade Zero',
+        studio: 'S-GAME',
+        credit: 'Yönetmen: Soulframe Liang',
+      },
+      {
+        title: 'Pragmata',
+        studio: 'Capcom',
+        credit: 'Yönetmen: Yonghee Cho',
+      },
+      {
+        title: 'Resident Evil Requiem',
+        studio: 'Capcom',
+        credit: 'Yönetmen: Koshi Nakanishi',
+      },
     ],
     why: 'Rockstar, GTA VI’da ölçek ile detayı aynı yönetim altında birleştirdi. Şehir simülasyonu, anlatı ve sistemler birbirini besliyor. Bu, Rockstar’ın ilk Best Game Direction ödülü ve ilk GOTY’siyle aynı gecede geldi. Jüri, “daha büyük” olanı değil, “daha tutarlı” olanı ödüllendirdi.',
     prompts: [
@@ -717,14 +754,14 @@ export const segments: Segment[] = [
     type: 'wall',
     id: 'duyurular',
     no: '16',
-    order: 'AN 05',
+    order: 'AN 04',
     start: '01:08',
     duration: 4,
     kicker: 'AN',
     title: 'Gecede ne duyuruldu?',
     accent: 'gold',
     intro:
-      'KOTOR’dan Persona 6’ya, Injustice 3’ten Ace Attorney’ye: 86 dakikaya sığdıramayacağımız ama konuşmadan geçemeyeceğimiz duyurular.',
+      'KOTOR’dan Persona 6’ya, Injustice 3’ten Ace Attorney’ye: tek slayta sığdıramayacağımız ama konuşmadan geçemeyeceğimiz duyurular.',
     items: [
       {
         title: 'Star Wars: Knights of the Old Republic',
@@ -830,7 +867,7 @@ export const segments: Segment[] = [
       'Remake/remaster dalgası yaratıcılığı besliyor mu?',
     ],
     notes: [
-      'BioShock, The Witcher 4 ve Resident Evil ayrı “AN” bölümlerinde; bu duvarda diğer duyurular var.',
+      'BioShock ve The Witcher 4 ayrı “AN” bölümlerinde; bu duvarda diğer duyurular var.',
       'KOTOR remake’i ve Injustice 3 sızdı; Persona 6 teaser’ı çok kısaydı; Ace Attorney ise “one more thing” olarak GOTY’den hemen önce geldi.',
       'FromSoftware gecesi: Armored Core: Prisoner’s Vigil (cross-play) + The Duskbloods (18 Mart 2027).',
       'Remake/remaster dalgası: KOTOR, Tomb Raider, Simpsons, BioShock, Resident Evil Veronica. Orijinal IP’ler: Armored Core, Persona 6, Ace Attorney, Spyro.',
@@ -875,20 +912,20 @@ export const segments: Segment[] = [
       'Kapanış cümlesi: “GTA VI kazandı; ama gece sadece GTA VI değildi. Big Walk, Zelda ve Capcom da kendi hikâyelerini yazdı.”',
     ],
     transition:
-      'GTA VI kazandı. Şimdi X’te gece nasıl kapandı, ona bakalım...',
+      'GTA VI kazandı. Şimdi sosyal medyada gece nasıl kapandı, ona bakalım...',
   },
   {
     type: 'moment',
-    id: 'x-reactions',
+    id: 'social-reactions',
     no: '18',
-    order: 'AN 06',
+    order: 'AN 05',
     start: '01:19',
     duration: 3,
     kicker: 'AN',
-    title: 'GTA VI: 8 ödül, ikiye bölünen X.',
+    title: 'GTA VI: 8 ödül, ikiye bölünen oyuncular.',
     accent: 'coral',
     variant: 'social',
-    body: 'GTA VI, 9 adaylıkta 8 ödül aldı; Rockstar’ın ilk GOTY’si. X’te bir kesim “on yılın oyunu” ve “tarih yazdı” derken, bir kesim “bir ayda GOTY olur mu?” ve “ödüller satın alındı” eleştirileri yaptı. Açılıştaki final mission montajı da spoiler tartışmasını büyüttü.',
+    body: 'GTA VI, 9 adaylıkta 8 ödül aldı; Rockstar’ın ilk GOTY’si. Sosyal medyada bir kesim “on yılın oyunu” ve “tarih yazdı” derken, bir kesim “bir ayda GOTY olur mu?” ve “ödüller satın alındı” eleştirileri yaptı. Açılıştaki final mission montajı da spoiler tartışmasını büyüttü.',
     why: 'Ödül tartışması artık oyunun kendisi kadar büyük. Geceyi kapatmadan önce sosyal medyadaki iki kampı ve ödül kültürünü konuşuyoruz.',
     camps: [
       {
@@ -914,7 +951,7 @@ export const segments: Segment[] = [
       'Spoiler montajı kimin hatasıydı?',
     ],
     notes: [
-      'X’te öne çıkan iki kamp: “GAME OF THE DECADE” / “tarih yazdı” ve “Rockstar checkbook” / “bir aylık oyun nasıl GOTY olur?”.',
+      'Sosyal medyada öne çıkan iki kamp: “GAME OF THE DECADE” / “tarih yazdı” ve “Rockstar checkbook” / “bir aylık oyun nasıl GOTY olur?”.',
       'Açılış montajındaki final mission klibi, “I’m livid” gibi tepkilerle spoiler tartışması başlattı. TGA tarafından bir özür gelmedi.',
       'Big Walk konuşması, gece boyunca en güçlü an olarak kaldı; 25 saniyelik alkış sosyal medyada da dolaştı.',
       'Kapanış için: “Sizce GTA VI hak etti mi?” sorusunu sohbete bırakın; yayını bu soruyla kapatın.',
@@ -932,44 +969,41 @@ export const segments: Segment[] = [
   },
 ]
 
-export const totalMinutes = segments.reduce(
-  (total, segment) => total + segment.duration,
-  0,
+export const segments = rawSegments.filter(
+  (segment) => segment.id !== 'resident-evil',
 )
-
-export const formatMinutes = (minutes: number) => `${minutes} dk`
 
 export const sources = [
   {
-    label: 'The Game Awards 2026 — resmi site',
+    label: 'The Game Awards 2026: resmi site',
     href: 'https://thegameawards.com/',
   },
   {
-    label: 'NPR — 2026 kazananları ve adayları',
+    label: 'NPR: 2026 kazananları ve adayları',
     href: 'https://www.npr.org/2026/12/10/g-s1-158848/game-awards-2026-winners-nominees',
   },
   {
-    label: 'VGC — kazananlar listesi',
+    label: 'VGC: kazananlar listesi',
     href: 'https://www.videogameschronicle.com/news/the-game-awards-2026-complete-list-of-winners-as-gta-6-wins-game-of-the-year-and-7-more-awards/',
   },
   {
-    label: 'Polygon — tüm kazananlar',
+    label: 'Polygon: tüm kazananlar',
     href: 'https://www.polygon.com/the-game-awards-2026-all-winners/',
   },
   {
-    label: 'PC Gamer — Big Walk konuşması',
+    label: 'PC Gamer: Big Walk konuşması',
     href: 'https://www.pcgamer.com/games/puzzle/big-walk-developer-sounds-off-at-the-game-awards-free-palestine-cancel-your-game-pass-subscription-boycott-xbox-games/',
   },
   {
-    label: 'The Verge — gece ve konuşma',
+    label: 'The Verge: gece ve konuşma',
     href: 'https://www.theverge.com/news/1054482/big-walk-developer-says-free-palestine-and-calls-for-xbox-boycott-at-the-game-awards',
   },
   {
-    label: 'Variety — GTA VI rekoru',
+    label: 'Variety: GTA VI rekoru',
     href: 'https://variety.com/2026/gaming/awards/gta-6-game-of-the-year-game-awards-2026-all-time-record-1236972111/',
   },
   {
-    label: 'Nintendo — Ocarina of Time remake',
+    label: 'Nintendo: Ocarina of Time remake',
     href: 'https://www.nintendo.com/us/whatsnew/its-time-experience-the-legend-of-zelda-ocarina-of-time-reborn-exclusively-for-nintendo-switch-2/',
   },
 ]

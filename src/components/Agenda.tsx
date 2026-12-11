@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import type { Segment } from '../data/show'
 import { accentColor } from '../theme'
-import { CloseIcon, ResetIcon } from './Shapes'
+import { CloseIcon } from './Shapes'
 
 interface AgendaProps {
   open: boolean
@@ -9,7 +9,6 @@ interface AgendaProps {
   activeId: string
   onClose: () => void
   onJump: (id: string) => void
-  onResetTimer: () => void
 }
 
 const shortcuts = [
@@ -17,7 +16,6 @@ const shortcuts = [
   ['R', 'Akış'],
   ['N', 'Sunucu paneli'],
   ['H', 'Kontroller'],
-  ['T', 'Kronometre'],
   ['F', 'Tam ekran'],
 ]
 
@@ -27,7 +25,6 @@ export function Agenda({
   activeId,
   onClose,
   onJump,
-  onResetTimer,
 }: AgendaProps) {
   const panelRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -65,6 +62,11 @@ export function Agenda({
 
   if (!open) return null
 
+  const categoryCount = segments.filter((segment) => segment.type === 'category').length
+  const momentCount = segments.filter(
+    (segment) => segment.type === 'moment' || segment.type === 'wall',
+  ).length
+
   return (
     <div className="agenda" role="dialog" aria-modal="true" aria-labelledby="agenda-title">
       <div className="agenda-panel" ref={panelRef}>
@@ -73,19 +75,10 @@ export function Agenda({
             <p className="agenda-kicker">Sunum akışı</p>
             <h2 id="agenda-title">Rundown</h2>
             <p className="agenda-sub">
-              19 slayt · 86 dakika · 10 kategori + 6 an
+              {segments.length} slayt · {categoryCount} kategori + {momentCount} an
             </p>
           </div>
           <div className="agenda-head-actions">
-            <button
-              type="button"
-              className="agenda-action"
-              onClick={onResetTimer}
-              title="Kronometreyi sıfırla"
-            >
-              <ResetIcon />
-              Süre
-            </button>
             <button
               type="button"
               className="agenda-close"
@@ -99,7 +92,7 @@ export function Agenda({
         </div>
 
         <ol className="agenda-list">
-          {segments.map((segment) => (
+          {segments.map((segment, index) => (
             <li key={segment.id}>
               <button
                 type="button"
@@ -111,11 +104,11 @@ export function Agenda({
                   style={{ background: accentColor[segment.accent] }}
                   aria-hidden="true"
                 />
-                <span className="agenda-no">{segment.no}</span>
-                <span className="agenda-time">{segment.start}</span>
+                <span className="agenda-no">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
                 <span className="agenda-type">{segment.kicker}</span>
                 <span className="agenda-title">{segment.title}</span>
-                <span className="agenda-duration">{segment.duration} dk</span>
               </button>
             </li>
           ))}

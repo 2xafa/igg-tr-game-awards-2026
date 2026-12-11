@@ -1,23 +1,16 @@
+import tgaBanner from '../../assets/tga-2026-banner.jpg'
 import { event } from '../../data/show'
-import type { OpeningSegment } from '../../data/show'
 import { SlideChrome, SlideFoot } from '../Chrome'
-import { HeroShapes } from '../Shapes'
 
 interface TitleSlideProps {
-  segment: OpeningSegment
   index: number
   total: number
 }
 
-export function TitleSlide({ segment, index, total }: TitleSlideProps) {
+export function TitleSlide({ index, total }: TitleSlideProps) {
   return (
     <section className="slide title-slide" aria-labelledby="title-slide-heading">
-      <SlideChrome
-        tone="light"
-        no={segment.no}
-        start={segment.start}
-        duration={segment.duration}
-      />
+      <SlideChrome tone="light" index={index} total={total} />
 
       <div className="title-slide-main">
         <div className="title-copy">
@@ -33,33 +26,29 @@ export function TitleSlide({ segment, index, total }: TitleSlideProps) {
           </h1>
 
           <p className="title-deck">
-            Ödüller, duyurular ve geceyi konuştuğumuz <em>86 dakika.</em>
+            Ödüller, duyurular ve geceyi konuştuğumuz <em>bir yayın.</em>
           </p>
 
           <p className="title-lede">
-            IGG Türkiye’nin canlı yayınında 10 kategori, 6 önemli an ve geceye
+            IGG Türkiye’nin canlı yayınında 10 kategori, 5 önemli an ve geceye
             damga vuran duyurular. {event.people}, tek bir akış.
           </p>
 
           <div className="title-facts">
             <span>10 kategori</span>
-            <span>6 önemli an</span>
-            <span>86 dakika</span>
+            <span>5 önemli an</span>
             <span>3–4 kişilik masa</span>
+            <span>Canlı yayın</span>
           </div>
         </div>
 
-        <div className="title-stage">
-          <div className="stage-caption">
-            <span>Sahne 01</span>
-            <span>IGG / TGA 2026</span>
-          </div>
-          <HeroShapes />
-          <div className="stage-caption stage-caption-bottom">
-            <span className="stage-live">Canlı</span>
-            <span>YouTube · IGG Türkiye</span>
-          </div>
-        </div>
+        <figure className="title-banner">
+          <img src={tgaBanner} alt="The Game Awards 2026 ana görseli" />
+          <figcaption>
+            <span>The Game Awards 2026</span>
+            <span>10 Aralık 2026 · Los Angeles</span>
+          </figcaption>
+        </figure>
       </div>
 
       <SlideFoot index={index} total={total} tone="light" label="Açılış" />

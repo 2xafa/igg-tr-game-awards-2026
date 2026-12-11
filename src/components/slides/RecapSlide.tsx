@@ -21,17 +21,12 @@ interface RecapSlideProps {
 export function RecapSlide({ segment, index, total }: RecapSlideProps) {
   return (
     <section className="slide recap-slide" aria-labelledby="recap-heading">
-      <SlideChrome
-        tone="dark"
-        no={segment.no}
-        start={segment.start}
-        duration={segment.duration}
-      />
+      <SlideChrome tone="dark" index={index} total={total} />
 
       <div className="slide-main recap-main">
         <div className="slide-title-row">
           <div>
-            <p className="slide-kicker">{segment.kicker} · {segment.start}</p>
+            <p className="slide-kicker">{segment.kicker}</p>
             <h2 id="recap-heading" className="slide-heading">
               {segment.title}
             </h2>
@@ -73,10 +68,10 @@ export function RecapSlide({ segment, index, total }: RecapSlideProps) {
             </p>
           </div>
 
-          <aside className="social-card" aria-label="X’te gece">
+          <aside className="social-card" aria-label="Sosyal medyada gece">
             <div className="social-card-top">
               <span className="social-label">
-                <span className="social-x" aria-hidden="true">X</span>
+                <span className="social-mark" aria-hidden="true">“</span>
                 {segment.social.label}
               </span>
               <span className="chip chip-spoiler">Spoiler</span>

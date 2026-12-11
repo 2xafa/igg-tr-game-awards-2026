@@ -1,20 +1,16 @@
 import type { Segment } from '../data/show'
-import { formatTimer } from '../hooks/useShowState'
-import { ArrowIcon, CloseIcon, NotesIcon, PlayIcon } from './Shapes'
+import { ArrowIcon, CloseIcon, NotesIcon } from './Shapes'
 
 interface HostBarProps {
   open: boolean
   current: Segment
   index: number
   total: number
-  elapsed: number
-  running: boolean
   onClose: () => void
   onPrev: () => void
   onNext: () => void
   onAgenda: () => void
   onNotes: () => void
-  onToggleTimer: () => void
   onFullscreen: () => void
 }
 
@@ -23,14 +19,11 @@ export function HostBar({
   current,
   index,
   total,
-  elapsed,
-  running,
   onClose,
   onPrev,
   onNext,
   onAgenda,
   onNotes,
-  onToggleTimer,
   onFullscreen,
 }: HostBarProps) {
   if (!open) return null
@@ -51,18 +44,6 @@ export function HostBar({
         <button type="button" onClick={onNext} aria-label="Sonraki slayt">
           <ArrowIcon />
         </button>
-      </div>
-
-      <div className="host-timer">
-        <button
-          type="button"
-          onClick={onToggleTimer}
-          aria-label={running ? 'Kronometreyi duraklat' : 'Kronometreyi başlat'}
-        >
-          <PlayIcon paused={!running} />
-        </button>
-        <span>{formatTimer(elapsed)}</span>
-        <small>/ 86:00</small>
       </div>
 
       <div className="host-actions">

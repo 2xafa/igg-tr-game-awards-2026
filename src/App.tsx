@@ -9,7 +9,6 @@ import { RecapSlide } from './components/slides/RecapSlide'
 import { TitleSlide } from './components/slides/TitleSlide'
 import { WallSlide } from './components/slides/WallSlide'
 import { segments } from './data/show'
-import { useShowTimer } from './hooks/useShowState'
 
 const segmentIds = segments.map((segment) => segment.id)
 
@@ -22,9 +21,6 @@ export default function App() {
   const [agendaOpen, setAgendaOpen] = useState(false)
   const [notesOpen, setNotesOpen] = useState(false)
   const [hostOpen, setHostOpen] = useState(false)
-
-  const { elapsed, running, toggle: toggleTimer, reset: resetTimer } =
-    useShowTimer()
 
   const current = segments[index] ?? segments[0]
   const total = segments.length
@@ -86,7 +82,6 @@ export default function App() {
     toggleAgenda,
     toggleNotes,
     toggleHost,
-    toggleTimer,
     toggleFullscreen,
     closeOverlays,
   })
@@ -101,8 +96,7 @@ export default function App() {
       toggleAgenda,
       toggleNotes,
       toggleHost,
-      toggleTimer,
-      toggleFullscreen,
+        toggleFullscreen,
       closeOverlays,
     }
   })
@@ -160,11 +154,6 @@ export default function App() {
         case 'H':
           h.toggleHost()
           break
-        case 't':
-        case 'T':
-          setHostOpen(true)
-          h.toggleTimer()
-          break
         case 'f':
         case 'F':
           h.toggleFullscreen()
@@ -194,7 +183,7 @@ export default function App() {
   const renderSlide = () => {
     switch (current.type) {
       case 'opening':
-        return <TitleSlide segment={current} index={index} total={total} />
+        return <TitleSlide index={index} total={total} />
       case 'recap':
         return <RecapSlide segment={current} index={index} total={total} />
       case 'category':
@@ -204,7 +193,7 @@ export default function App() {
       case 'wall':
         return <WallSlide segment={current} index={index} total={total} />
       case 'closing':
-        return <ClosingSlide segment={current} index={index} total={total} />
+        return <ClosingSlide index={index} total={total} />
     }
   }
 
@@ -224,14 +213,11 @@ export default function App() {
         current={current}
         index={index}
         total={total}
-        elapsed={elapsed}
-        running={running}
         onClose={() => setHostOpen(false)}
         onPrev={prev}
         onNext={next}
         onAgenda={toggleAgenda}
         onNotes={toggleNotes}
-        onToggleTimer={toggleTimer}
         onFullscreen={toggleFullscreen}
       />
 
@@ -241,7 +227,6 @@ export default function App() {
         activeId={current.id}
         onClose={() => setAgendaOpen(false)}
         onJump={goTo}
-        onResetTimer={resetTimer}
       />
 
       <NotesDrawer

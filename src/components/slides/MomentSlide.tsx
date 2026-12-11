@@ -1,5 +1,6 @@
 import type { MomentSegment } from '../../data/show'
 import { covers } from '../../data/covers'
+import { momentImages } from '../../data/moments'
 import { SlideChrome, SlideFoot } from '../Chrome'
 
 interface MomentSlideProps {
@@ -22,11 +23,6 @@ const posterFacts: Record<
     label: 'beklenen yıl',
     note: 'Ciri, Geralt ve Lady Gaga. Most Anticipated ödülü.',
   },
-  'resident-evil': {
-    value: '2027',
-    label: 'Capcom takvimi',
-    note: 'Requiem DLC, Fragments ve Veronica aynı yıl.',
-  },
 }
 
 export function MomentSlide({ segment, index, total }: MomentSlideProps) {
@@ -35,24 +31,20 @@ export function MomentSlide({ segment, index, total }: MomentSlideProps) {
   const tone = isSpeech ? 'light' : 'dark'
   const poster = posterFacts[segment.id]
   const bigWalkCover = covers['Big Walk']
+  const image = momentImages[segment.id]
 
   return (
     <section
       className={`slide moment-slide moment-${segment.variant} accent-${segment.accent}`}
       aria-labelledby={`${segment.id}-heading`}
     >
-      <SlideChrome
-        tone={tone}
-        no={segment.no}
-        start={segment.start}
-        duration={segment.duration}
-      />
+      <SlideChrome tone={tone} index={index} total={total} />
 
       <div className="slide-main moment-main">
         <div className="slide-title-row moment-title-row">
           <div>
             <p className="slide-kicker">
-              {segment.kicker} {segment.order.replace('AN ', '')} · {segment.start}
+              {segment.kicker} {segment.order.replace('AN ', '')}
             </p>
             <h2 id={`${segment.id}-heading`} className="slide-heading moment-heading">
               {segment.title}
@@ -63,8 +55,7 @@ export function MomentSlide({ segment, index, total }: MomentSlideProps) {
           </div>
           {poster ? (
             <p className="moment-title-note">
-              {segment.variant === 'trailer' ? 'Fragman' : 'Duyuru'} ·{' '}
-              {segment.duration} dk
+              {segment.variant === 'trailer' ? 'Fragman' : 'Duyuru'}
             </p>
           ) : null}
         </div>
@@ -161,14 +152,22 @@ export function MomentSlide({ segment, index, total }: MomentSlideProps) {
               </div>
             </div>
 
-            {poster ? (
-              <aside className="moment-poster" aria-label="Öne çıkan bilgi">
-                <span className="moment-poster-kicker">{segment.order}</span>
-                <span className="moment-poster-value">{poster.value}</span>
-                <span className="moment-poster-label">{poster.label}</span>
-                <p>{poster.note}</p>
-              </aside>
-            ) : null}
+            <aside className="moment-media">
+              {image ? (
+                <figure className="moment-image">
+                  <img src={image.src} alt={image.alt} />
+                  <figcaption>{image.caption}</figcaption>
+                </figure>
+              ) : null}
+              {poster ? (
+                <div className="moment-poster" aria-label="Öne çıkan bilgi">
+                  <span className="moment-poster-kicker">{segment.order}</span>
+                  <span className="moment-poster-value">{poster.value}</span>
+                  <span className="moment-poster-label">{poster.label}</span>
+                  <p>{poster.note}</p>
+                </div>
+              ) : null}
+            </aside>
           </div>
         )}
       </div>
