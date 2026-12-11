@@ -4,6 +4,8 @@ IGG Türkiye’nin The Game Awards 2026 canlı yayını için hazırlanmış, ya
 
 **Canlı:** https://2xafa.github.io/igg-tr-game-awards-2026/
 
+![Game Awards 2026 Türkiye Değerlendirmesi](public/og.png)
+
 ## Ne var?
 
 - 10 kategori: GOTY, Best Game Direction, Best Narrative, Best Art Direction, Games for Impact, Best Community Support, Best Independent Game, Best Debut Indie Game, Best Mobile Game, Best Multiplayer.
