@@ -1,7 +1,7 @@
 import bigWalk from '../assets/covers/big-walk.jpg'
 import crimsonDesert from '../assets/covers/crimson-desert.jpg'
 import gtaVi from '../assets/covers/gta-vi-portrait.jpg'
-import minaTheHollower from '../assets/covers/mina-hero.jpg'
+import minaTheHollower from '../assets/covers/mina-the-hollower.jpg'
 import orbitals from '../assets/covers/orbitals.jpg'
 import whereWindsMeet from '../assets/covers/where-winds-meet.jpg'
 import zeldaOcarina from '../assets/covers/zelda-ocarina-portrait.jpg'
@@ -35,8 +35,8 @@ export const covers: Record<string, GameCover> = {
   'Mina the Hollower': {
     src: minaTheHollower,
     alt: 'Mina the Hollower ana görseli',
-    position: '82% center',
-    aspect: '3 / 4',
+    position: 'center center',
+    aspect: '2 / 3',
   },
   Orbitals: {
     src: orbitals,

@@ -171,7 +171,6 @@ export const event = {
   city: 'İstanbul',
   ceremonyDate: '10 Aralık 2026',
   ceremonyPlace: 'Peacock Theater, Los Angeles',
-  people: '3–4 kişilik masa',
   categories: 10,
   moments: 5,
   youtube: 'https://www.youtube.com/@iggturkiye',

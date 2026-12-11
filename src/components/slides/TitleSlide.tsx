@@ -1,5 +1,4 @@
 import tgaBanner from '../../assets/tga-2026-banner.jpg'
-import { event } from '../../data/show'
 import { SlideChrome, SlideFoot } from '../Chrome'
 
 interface TitleSlideProps {
@@ -31,13 +30,13 @@ export function TitleSlide({ index, total }: TitleSlideProps) {
 
           <p className="title-lede">
             IGG Türkiye’nin canlı yayınında 10 kategori, 5 önemli an ve geceye
-            damga vuran duyurular. {event.people}, tek bir akış.
+            damga vuran duyurular; tek bir akış.
           </p>
 
           <div className="title-facts">
             <span>10 kategori</span>
             <span>5 önemli an</span>
-            <span>3–4 kişilik masa</span>
+            <span>7 indie duyuru</span>
             <span>Canlı yayın</span>
           </div>
         </div>

@@ -37,7 +37,12 @@ export function IndieSlide({ segment, index, total }: IndieSlideProps) {
                 </p>
                 <p className="indie-publisher">Yayıncı: {game.publisher}</p>
                 <p className="indie-story">{game.story}</p>
-                <span className="indie-meta">{game.meta}</span>
+                <div className="indie-footer">
+                  <span className="indie-platforms">
+                    Platformlar: {game.platforms}
+                  </span>
+                  <span className="indie-release">Çıkış: {game.release}</span>
+                </div>
               </div>
             </article>
           ))}

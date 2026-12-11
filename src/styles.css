@@ -2859,7 +2859,7 @@ kbd {
 }
 
 .indie-image {
-  flex: 0 0 41%;
+  flex: 0 0 37%;
   min-height: 0;
   overflow: hidden;
   background: var(--ink);
@@ -2875,18 +2875,18 @@ kbd {
 .indie-copy {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   flex: 1;
   min-height: 0;
-  padding: clamp(6px, 0.7vw, 10px);
+  padding: clamp(7px, 0.75vw, 11px);
   overflow: hidden;
 }
 
 .indie-copy h3 {
   overflow: hidden;
-  font-size: clamp(11px, 1vw, 15px);
-  font-weight: 750;
-  line-height: 1.1;
+  font-size: clamp(13.5px, 1.2vw, 18px);
+  font-weight: 760;
+  line-height: 1.05;
   letter-spacing: -0.015em;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -2895,49 +2895,63 @@ kbd {
 .indie-team {
   overflow: hidden;
   font-family: var(--font-mono);
-  font-size: clamp(6px, 0.55vw, 8px);
+  font-size: clamp(8.5px, 0.7vw, 10px);
   line-height: 1.25;
   letter-spacing: 0.02em;
   white-space: nowrap;
   text-overflow: ellipsis;
-  opacity: 0.5;
+  opacity: 0.62;
 }
 
 .indie-publisher {
   overflow: hidden;
   font-family: var(--font-mono);
-  font-size: clamp(6px, 0.55vw, 8px);
+  font-size: clamp(8.5px, 0.7vw, 10px);
   line-height: 1.25;
   letter-spacing: 0.02em;
   white-space: nowrap;
   text-overflow: ellipsis;
   color: var(--accent, var(--gold));
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .indie-story {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  margin-top: 3px;
-  font-size: clamp(8px, 0.72vw, 10.5px);
-  line-height: 1.35;
-  opacity: 0.7;
+  -webkit-line-clamp: 3;
+  margin-top: 2px;
+  font-size: clamp(9px, 0.8vw, 11.5px);
+  line-height: 1.32;
+  opacity: 0.72;
 }
 
-.indie-meta {
-  overflow: hidden;
+.indie-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
   margin-top: auto;
-  padding-top: 4px;
+  padding-top: 5px;
   border-top: 1px solid var(--line);
+}
+
+.indie-platforms,
+.indie-release {
+  overflow: hidden;
   font-family: var(--font-mono);
-  font-size: clamp(6px, 0.52vw, 7.5px);
+  font-size: clamp(8px, 0.68vw, 10px);
   line-height: 1.25;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   white-space: nowrap;
   text-overflow: ellipsis;
-  opacity: 0.45;
+}
+
+.indie-platforms {
+  opacity: 0.62;
+}
+
+.indie-release {
+  opacity: 0.42;
 }
 
 .indie-count {
@@ -2985,9 +2999,8 @@ kbd {
 
 .wall-feature {
   display: grid;
-  grid-template-columns: minmax(260px, 34%) minmax(0, 1fr);
-  flex: 0 0 auto;
-  min-height: clamp(140px, 20vh, 210px);
+  grid-template-columns: minmax(220px, 28%) minmax(0, 1fr);
+  flex: 0 0 clamp(128px, 17vh, 178px);
   overflow: hidden;
   background: var(--paper);
   color: var(--ink);
@@ -3011,13 +3024,22 @@ kbd {
 .wall-feature-copy {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
   min-height: 0;
-  padding: clamp(10px, 1.4vw, 18px);
+  padding: clamp(8px, 1vw, 14px);
+}
+
+.wall-feature-copy .wall-kind {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: clamp(6px, 0.55vw, 8px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .wall-feature-copy h3 {
-  font-size: clamp(1.05rem, 1.7vw, 1.65rem);
+  flex: 0 0 auto;
+  font-size: clamp(1rem, 1.5vw, 1.45rem);
   font-weight: 750;
   line-height: 1.04;
   letter-spacing: -0.02em;
@@ -3027,9 +3049,9 @@ kbd {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  font-size: clamp(9px, 0.78vw, 11.5px);
-  line-height: 1.4;
+  -webkit-line-clamp: 2;
+  font-size: clamp(9px, 0.75vw, 11px);
+  line-height: 1.38;
   opacity: 0.7;
 }
 
@@ -3047,14 +3069,19 @@ kbd {
 }
 
 .wall-brief {
-  gap: 3px;
-  padding: clamp(6px, 0.7vw, 10px);
+  gap: 4px;
+  padding: clamp(7px, 0.8vw, 12px);
+}
+
+.wall-brief .wall-card-top {
+  font-size: clamp(6px, 0.55vw, 8px);
 }
 
 .wall-brief-body {
   display: grid;
-  grid-template-columns: clamp(48px, 4.4vw, 66px) minmax(0, 1fr);
-  gap: 7px;
+  grid-template-columns: clamp(58px, 5.2vw, 84px) minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
   flex: 1;
   min-height: 0;
 }
@@ -3064,21 +3091,22 @@ kbd {
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  font-size: clamp(9px, 0.8vw, 12px);
-  line-height: 1.1;
+  font-size: clamp(11px, 0.95vw, 15px);
+  line-height: 1.08;
 }
 
 .wall-brief .wall-detail {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  font-size: clamp(7px, 0.6vw, 9px);
+  -webkit-line-clamp: 3;
+  font-size: clamp(8.5px, 0.72vw, 11px);
   line-height: 1.3;
 }
 
 .wall-brief .wall-meta {
   margin-top: auto;
+  font-size: clamp(6px, 0.55vw, 8px);
 }
 
 @media (max-width: 900px) {

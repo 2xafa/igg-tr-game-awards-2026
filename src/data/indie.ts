@@ -13,7 +13,8 @@ export interface IndieGame {
   country: string
   publisher: string
   story: string
-  meta: string
+  platforms: string
+  release: string
   image: string
   accent: Accent
 }
@@ -26,7 +27,8 @@ export const indieGames: IndieGame[] = [
     publisher: 'Spiderling Studios',
     story:
       'Tek bir kuşatma makinesini birlikte inşa edin, sonra dört kişi olarak aynı makineyi kullanmaya çalışın. Kaos garanti.',
-    meta: 'PC · 2027 sonu',
+    platforms: 'PC (Steam)',
+    release: '2027 sonu',
     image: besiege,
     accent: 'gold',
   },
@@ -37,7 +39,8 @@ export const indieGames: IndieGame[] = [
     publisher: 'Focus Entertainment',
     story:
       'Chants of Sennaar’ın evreninde geçen, bir gün içinde kesişen dört yabancının hikâyesi. Şehir çökerken bağlantı yine merkezde.',
-    meta: 'PS5 · Xbox Series · Switch 2 · PC',
+    platforms: 'PS5 · Xbox Series · Switch 2 · PC',
+    release: 'TBA',
     image: silMyrrha,
     accent: 'coral',
   },
@@ -48,7 +51,8 @@ export const indieGames: IndieGame[] = [
     publisher: 'Visai Games / Outersloth',
     story:
       'Venba’nın ardından Visai Games, Tamilce bir aksiyon-macera ile geliyor: üç çocuk, köylerinin duasını yerine getirmek için yola çıkıyor.',
-    meta: 'PC · TBA',
+    platforms: 'PC (Steam)',
+    release: 'TBA',
     image: veera,
     accent: 'orange',
   },
@@ -59,7 +63,8 @@ export const indieGames: IndieGame[] = [
     publisher: 'Sabotage Studio',
     story:
       'Sea of Stars ve The Messenger’ın stüdyosu, bu kez düşük poligonlu 3D bir dünyada dört mevsimin büyüsünü kullanıyor.',
-    meta: 'PC · TBA',
+    platforms: 'PC (Steam)',
+    release: 'TBA',
     image: ovates,
     accent: 'mint',
   },
@@ -70,7 +75,8 @@ export const indieGames: IndieGame[] = [
     publisher: 'Motion Twin',
     story:
       'Dead Cells’in yaratıcılarından hızlı, co-op roguelike. 1.0 güncellemesi yeni bölge ve boss ile geliyor.',
-    meta: 'PC · 4 Mart 2027',
+    platforms: 'PC (Steam)',
+    release: '4 Mart 2027',
     image: windblown,
     accent: 'cyan',
   },
@@ -81,7 +87,8 @@ export const indieGames: IndieGame[] = [
     publisher: 'Arc Games',
     story:
       'Have a Nice Death ekibinden, üstü sakin ada altı kaotik okyanus olan bir denizaltı macerası. Dört kişiye kadar co-op.',
-    meta: 'Steam Early Access · 11 Mart 2027',
+    platforms: 'PC (Steam Early Access)',
+    release: '11 Mart 2027',
     image: nautus,
     accent: 'blue',
   },
@@ -92,7 +99,8 @@ export const indieGames: IndieGame[] = [
     publisher: 'Kepler Interactive',
     story:
       'Tank-robot aksiyon-macerası: ölü bölgede hayatta kal, parçaları topla ve kendini yeniden kur. Tek oyunculu bir yolculuk.',
-    meta: 'PS5 · PC · 15 Ocak 2027',
+    platforms: 'PS5 · PC',
+    release: '15 Ocak 2027',
     image: tankrat,
     accent: 'violet',
   },
