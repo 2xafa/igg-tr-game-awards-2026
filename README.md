@@ -15,7 +15,7 @@ IGG Türkiye’nin The Game Awards 2026 canlı yayını için hazırlanan tam ek
 - Kazananlar doğrudan açık. Kazanan ve aday görsellerinde gerçek oyun kapakları / bannerları kullanılıyor.
 - Best Game Direction’da yönetmenler, Best Art Direction’da sanat yönetmenleri yer alıyor.
 - 18 slayt; her biri 16:9 sunum ekranına tam sığacak şekilde tasarlandı. Kaydırma yok, slaytlar ok tuşlarıyla ilerliyor.
-- İzleyici ekranında yalnızca slayt sayacı var. Sunucu paneli, notlar ve kontroller varsayılan olarak kapalı.
+- İzleyici ekranında sunucu paneli, notlar ve kontroller yok; üstte kanal bilgisi ve sağ üstte slayt sayacı görünüyor.
 - Kapanış slaytı, programın tamamını kategori ve an düğümleriyle gösteren bir özet şeması.
 
 ## Tasarım
@@ -29,7 +29,7 @@ Tasarım dili, `assets/IGG_Shapes.pdf` içindeki geometrik IGG şekilleri ve The
 
 ## Yayın
 
-Site GitHub Pages’te yayınlanır. Kaynak `main`, yayın çıktısı `gh-pages` dalındaki Vite build’idir. Vite `base` değeri repo adıyla eşleşir: `/igg-tr-game-awards-2026/`.
+Site GitHub Pages’te yayınlanır. Kaynak `main`; aktif yayın çıktısı `gh-pages` dalındaki Vite build’idir. Vite `base` değeri repo adıyla eşleşir: `/igg-tr-game-awards-2026/`.
 
 ## Kaynaklar
 

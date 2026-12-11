@@ -19,61 +19,6 @@ export function Logo({ tone = 'light', className = '' }: LogoProps) {
   )
 }
 
-export function HeroShapes() {
-  return (
-    <svg
-      className="hero-shapes"
-      viewBox="0 0 620 720"
-      role="img"
-      aria-label="IGG geometrik şekillerinden oluşan sahne kompozisyonu"
-    >
-      <path d="M10 720V10h600v710" fill="none" stroke={palette.gold} strokeWidth="1.5" />
-      <path d="M10 40V10h30M580 10h30v30M610 660v30h-30M40 720H10v-30" fill="none" stroke={palette.gold} strokeWidth="3" />
-
-      <path
-        d="M270 430V230c0-91 74-165 165-165s165 74 165 165v200Z"
-        fill={palette.cream}
-      />
-      <path
-        d="M396 24c72 18 132 76 154 148-83 2-153-52-178-130 8-8 16-14 24-18Z"
-        fill={palette.cyan}
-      />
-
-      <path
-        d="M54 636h74v-66h74v-66h74v-66h74v198Z"
-        fill={palette.yellow}
-      />
-      <path d="M54 636h296v30H54Z" fill={palette.navy} />
-
-      <circle cx="420" cy="476" r="128" fill={palette.navy} />
-      <circle cx="420" cy="476" r="38" fill={palette.cream} />
-
-      <path
-        d="M316 600h250c0 44-36 80-80 80H396c-44 0-80-36-80-80Z"
-        fill={palette.mint}
-      />
-
-      <path d="M58 54v226l176-132Z" fill={palette.pink} />
-
-      <path d="M28 720a146 146 0 0 1 292 0Z" fill={palette.purple} />
-
-      <path
-        d="M490 600c38 0 38 34 0 34s-38 34 0 34 38 34 0 34"
-        fill="none"
-        stroke={palette.cream}
-        strokeWidth="7"
-        strokeLinecap="round"
-      />
-
-      <circle cx="300" cy="86" r="16" fill={palette.gold} />
-      <rect x="300" y="104" width="4" height="72" fill={palette.gold} />
-
-      <rect x="62" y="300" width="34" height="34" fill={palette.orange} />
-      <circle cx="500" cy="320" r="10" fill={palette.ink} />
-    </svg>
-  )
-}
-
 export function ClosingShapes() {
   return (
     <svg

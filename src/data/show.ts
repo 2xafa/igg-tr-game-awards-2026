@@ -164,21 +164,6 @@ export type Segment =
   | WallSegment
   | ClosingSegment
 
-export const event = {
-  name: 'The Game Awards 2026',
-  localName: 'Game Awards 2026 · Türkiye Değerlendirmesi',
-  date: '11 Aralık 2026',
-  city: 'İstanbul',
-  ceremonyDate: '10 Aralık 2026',
-  ceremonyPlace: 'Peacock Theater, Los Angeles',
-  categories: 10,
-  moments: 5,
-  youtube: 'https://www.youtube.com/@iggturkiye',
-  instagram: 'https://instagram.com/igg_turkiye',
-  community: 'https://kommunity.com/indie-games-groups-turkiye',
-  repo: 'https://github.com/2xafa/igg-tr-game-awards-2026',
-}
-
 export const openingNotes = [
   'Hoş geldiniz: “IGG Türkiye’nin The Game Awards 2026 değerlendirmesine hoş geldiniz.” Masadaki herkes kendini kısaca tanıtsın.',
   'Çerçeve: 10 kategori ve 5 önemli an. Tüm kategorileri değil, geceyi ve indie tarafını konuşuyoruz.',

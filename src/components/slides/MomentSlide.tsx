@@ -13,11 +13,6 @@ const posterFacts: Record<
   string,
   { value: string; label: string; note: string }
 > = {
-  bioshock: {
-    value: '13',
-    label: 'yıl sonra',
-    note: 'Rapture’a dönüş. Aynı gecede yeni oyun ve remake.',
-  },
   'witcher-4': {
     value: '2028',
     label: 'beklenen yıl',
