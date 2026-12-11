@@ -865,7 +865,7 @@ const rawSegments: Segment[] = [
       'Remake/remaster dalgası yaratıcılığı besliyor mu?',
     ],
     notes: [
-      'BioShock ve The Witcher 4 ayrı “AN” bölümlerinde; bu duvarda diğer duyurular var.',
+      'BioShock: Memento Mori bu duvarın öne çıkan kartı; The Witcher 4 ayrı “AN” bölümünde.',
       'KOTOR remake’i ve Injustice 3 sızdı; Persona 6 teaser’ı çok kısaydı; Ace Attorney ise “one more thing” olarak GOTY’den hemen önce geldi.',
       'FromSoftware gecesi: Armored Core: Prisoner’s Vigil (cross-play) + The Duskbloods (18 Mart 2027).',
       'Remake/remaster dalgası: KOTOR, Tomb Raider, Simpsons, BioShock, Resident Evil Veronica. Orijinal IP’ler: Armored Core, Persona 6, Ace Attorney, Spyro.',
